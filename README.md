@@ -1,3 +1,295 @@
+            Task 1 
+
+
+# Linked List Implementation in C
+
+## Project Title
+
+Implementation of Singly Linked List using C
+
+
+## Objective
+
+The objective of this project is to implement a Singly Linked List in C. The program allows users to perform basic linked list operations such as insertion, deletion, searching, and displaying elements. It also measures the execution time for each operation and provides the corresponding time complexity.
+
+
+## Project Description
+
+A Singly Linked List is a dynamic data structure where each node contains data and a pointer to the next node. This program provides a menu-driven interface that enables users to perform different linked list operations.
+
+
+## Features
+
+- Insert a node at the end of the linked list
+- Delete a node by value
+- Search for a node
+- Display the linked list
+- Measure execution time for each operation
+- Display time and space complexity
+- User-friendly menu-driven interface
+
+
+## Software Requirements
+
+- Operating System: Windows 10/11
+- Programming Language: C
+- Compiler: GCC (MinGW)
+- IDE: Visual Studio Code
+
+## Operations Performed
+
+### 1. Insert
+
+**Description:**
+Adds a new node at the end of the linked list.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Node inserted successfully
+- Execution time
+
+**Time Complexity:** O(n)
+
+
+### 2. Delete
+
+**Description:**
+Deletes a node containing the specified value.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Node deleted successfully or value not found
+- Execution time
+
+**Time Complexity:** O(n)
+
+### 3. Search
+
+**Description:**
+Searches for a given value in the linked list.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Position of the value if found
+- Not found message
+- Execution time
+
+**Time Complexity:** O(n)
+
+
+### 4. Display
+
+**Description:**
+Displays all elements of the linked list.
+
+**Output:**
+- Complete linked list
+- Execution time
+
+**Time Complexity:** O(n)
+
+
+## Time Complexity Summary
+
+| Operation | Time Complexity |
+|-----------|-----------------|
+| Insert | O(n) |
+| Delete | O(n) |
+| Search | O(n) |
+| Display | O(n) |
+
+
+## Space Complexity
+
+O(n)
+
+where **n** is the number of nodes in the linked list.
+
+
+## Execution Time
+
+The program measures execution time using the `clock()` function from the `<time.h>` library.
+
+
+## How to Compile
+
+
+gcc linked_list.c -o linked_list
+
+
+## How to Run
+
+.\linked_list.exe
+
+## Learning Outcomes
+
+- Dynamic memory allocation
+- Linked List operations
+- Pointer manipulation
+- Searching techniques
+- Time complexity analysis
+- Execution time measurement
+
+## Conclusion
+
+This project successfully implements a Singly Linked List in C with insertion, deletion, searching, and display operations. The execution time and complexity analysis help understand the performance of each operation.
+
+
+# Binary Search Tree Implementation in C
+
+## Project Title
+
+Implementation of Binary Search Tree (BST) using C
+
+
+## Objective
+
+The objective of this project is to implement a Binary Search Tree (BST) in C. The program allows users to perform insertion, deletion, searching, and inorder traversal while measuring the execution time of each operation and displaying their time complexities.
+
+
+## Project Description
+
+A Binary Search Tree (BST) is a hierarchical data structure in which each node has at most two children. The left child contains values smaller than the parent node, while the right child contains values greater than the parent node.
+
+This program provides a menu-driven interface to perform various BST operations.
+
+
+## Features
+
+- Insert nodes
+- Delete nodes
+- Search for a node
+- Display BST using Inorder Traversal
+- Measure execution time
+- Display time and space complexity
+- Prevent duplicate values
+- User-friendly interface
+
+
+## Software Requirements
+
+- Operating System: Windows 10/11
+- Programming Language: C
+- Compiler: GCC (MinGW)
+- IDE: Visual Studio Code
+
+## Operations Performed
+
+### 1. Insert
+
+**Description:**
+Inserts a new node into the Binary Search Tree.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Node inserted successfully
+- Execution time
+
+**Average Time Complexity:** O(log n)
+
+**Worst Time Complexity:** O(n)
+
+### 2. Delete
+
+**Description:**
+Deletes the specified node from the Binary Search Tree.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Node deleted successfully or value not found
+- Execution time
+
+**Average Time Complexity:** O(log n)
+
+**Worst Time Complexity:** O(n)
+
+### 3. Search
+
+**Description:**
+Searches for a value in the Binary Search Tree.
+
+**Input:**
+- Integer value
+
+**Output:**
+- Value found or not found
+- Execution time
+
+**Average Time Complexity:** O(log n)
+
+**Worst Time Complexity:** O(n)
+
+
+### 4. Display (Inorder Traversal)
+
+**Description:**
+Displays all nodes in ascending order using inorder traversal.
+
+**Output:**
+- Sorted sequence of elements
+- Execution time
+
+**Time Complexity:** O(n)
+
+
+## Time Complexity Summary
+
+| Operation | Average Case | Worst Case |
+|-----------|--------------|------------|
+| Insert | O(log n) | O(n) |
+| Delete | O(log n) | O(n) |
+| Search | O(log n) | O(n) |
+| Inorder Traversal | O(n) | O(n) |
+
+
+## Space Complexity
+
+O(n)
+
+where **n** is the number of nodes in the Binary Search Tree.
+
+
+## Execution Time
+
+The program measures execution time using the `clock()` function available in the `<time.h>` library.
+
+## How to Compile
+
+gcc binary_search_tree.c -o bst
+
+
+## How to Run
+
+.\bst.exe
+
+
+## Learning Outcomes
+
+- Binary Search Tree implementation
+- Recursive programming
+- Tree traversal
+- Dynamic memory allocation
+- Searching and deletion in trees
+- Time complexity analysis
+- Execution time measurement
+
+
+## Conclusion
+
+This project successfully implements a Binary Search Tree in C. It demonstrates insertion, deletion, searching, and inorder traversal while analyzing execution time and computational complexity. The project provides practical understanding of tree-based data structures and recursive algorithms.
+
+
+
 
                                                 TASK 2
 # Data Structures and Algorithms using C
