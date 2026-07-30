@@ -1,3 +1,5 @@
+
+                                                TASK 2
 # Data Structures and Algorithms using C
 
 ## Project Title
@@ -139,6 +141,192 @@ knapsack
   # Conclusion
 
 This project demonstrates the implementation of Binary Search, Quick Sort, and 0/1 Knapsack algorithms in C. It provides practical understanding of searching, sorting, and dynamic programming techniques while analyzing their execution time and computational complexity.
+
+
+
+                                          TASK 3
+
+  # Simple Windows Mini Shell in C
+
+## Project Title
+
+Simple Windows Mini Shell using C
+
+
+## Objective
+
+The objective of this project is to develop a simple command-line shell in C that allows users to execute Windows Command Prompt commands. The shell also records every executed command along with its execution status and timestamp in a log file.
+
+
+## Project Description
+
+The Mini Shell is a console-based application that accepts commands from the user and executes them using the `system()` function. It continues accepting commands until the user enters the `exit` command.
+
+Every command executed is automatically stored in a log file (`command_log.txt`) with the following information:
+
+- Date and Time
+- Command entered
+- Execution Status (Success/Failed)
+
+This project demonstrates concepts of file handling, command execution, string manipulation, and error handling in C.
+
+
+## Features
+
+- Interactive command-line interface
+- Executes Windows Command Prompt commands
+- Supports continuous command execution
+- Logs every command with timestamp
+- Records execution status (Success/Failed)
+- Handles invalid and empty inputs gracefully
+- Exits safely using the `exit` command
+
+---
+
+## Software Requirements
+
+- Operating System: Windows 10/11
+- Programming Language: C
+- Compiler: GCC (MinGW)
+- IDE: Visual Studio Code
+
+
+## Files Included
+
+| File Name | Description |
+|-----------|-------------|
+| `mini_shell.c` | Main source code of the Mini Shell |
+| `command_log.txt` | Stores executed commands with timestamp and status (generated automatically) |
+| `README.md` | Project documentation |
+
+
+## How the Program Works
+
+1. The program displays a Mini Shell prompt.
+2. The user enters a Windows command.
+3. The command is executed using the `system()` function.
+4. The execution status is displayed.
+5. The command, timestamp, and status are saved in `command_log.txt`.
+6. The shell continues until the user types `exit`.
+
+
+## Sample Input
+
+MiniShell> dir
+
+MiniShell> mkdir TestFolder
+
+MiniShell> cd
+
+MiniShell> exit
+
+
+## Sample Output
+
+    SIMPLE WINDOWS MINI SHELL
+
+MiniShell> dir
+
+Command executed successfully.
+
+MiniShell> mkdir TestFolder
+
+Command executed successfully.
+
+MiniShell> exit
+
+Closing Mini Shell...
+
+All commands were saved in command_log.txt
+
+
+## Sample Log File
+
+Time : Thu Jul 30 21:30:25 2026
+Command : dir
+Status : Success
+
+Time : Thu Jul 30 21:31:10 2026
+Command : mkdir TestFolder
+Status : Success
+
+
+## Error Handling
+
+The program handles the following situations:
+
+- Empty command input
+- Invalid commands
+- Failure to open the log file
+- Command execution failure
+
+
+## Concepts Used
+
+- File Handling
+- Command Execution using `system()`
+- String Handling (`string.h`)
+- Date and Time Functions (`time.h`)
+- Loops and Conditional Statements
+- Error Handling
+
+
+## Time Complexity
+
+| Operation | Time Complexity |
+
+| Reading User Input | O(n) |
+| String Comparison | O(n) |
+| Removing Newline Character | O(n) |
+| Writing to Log File | O(1) |
+| Executing System Command | Depends on the command executed |
+
+**Note:** The execution time of the `system()` function depends entirely on the Windows command entered by the user and cannot be represented by a fixed time complexity.
+
+
+## Space Complexity
+
+- O(n)
+
+where **n** is the maximum length of the command entered by the user.
+
+## How to Compile
+
+Using GCC (MinGW):
+
+gcc mini_shell.c -o mini_shell
+
+
+## How to Run
+
+.\mini_shell.exe
+
+## Expected Output
+
+- Executes Windows commands entered by the user.
+- Displays whether the command executed successfully.
+- Creates or updates `command_log.txt`.
+- Terminates when the user enters `exit`.
+
+
+
+## Learning Outcomes
+
+Through this project, the following concepts are demonstrated:
+
+- Implementation of a simple command-line shell
+- Execution of external commands using `system()`
+- File handling in C
+- Logging system events
+- String manipulation
+- Error handling
+- Console-based application development
+
+
+
+## Conclusion
+
+This project successfully implements a simple Windows Mini Shell in C. It provides an interactive interface for executing Windows commands while maintaining a log of all executed commands. The project demonstrates practical applications of file handling, command execution, and basic operating system concepts.
 
 
 # Author
