@@ -1,0 +1,513 @@
+
+      LINKED LIST
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Node Structure
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+// Insert at End
+void insert(int value)
+{
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    if (newNode == NULL)
+    {
+        printf("Memory Allocation Failed!\n");
+        return;
+    }
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        head = newNode;
+        return;
+    }
+
+    struct Node *temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+}
+
+// Delete Node
+void deleteNode(int value)
+{
+    if (head == NULL)
+    {
+        printf("Linked List is Empty!\n");
+        return;
+    }
+
+    struct Node *temp = head;
+    struct Node *prev = NULL;
+
+    if (head->data == value)
+    {
+        head = head->next;
+        free(temp);
+        printf("Node Deleted Successfully.\n");
+        return;
+    }
+
+    while (temp != NULL && temp->data != value)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL)
+    {
+        printf("Value Not Found!\n");
+        return;
+    }
+
+    prev->next = temp->next;
+    free(temp);
+
+    printf("Node Deleted Successfully.\n");
+}
+
+// Search
+void search(int value)
+{
+    struct Node *temp = head;
+    int position = 1;
+
+    while (temp != NULL)
+    {
+        if (temp->data == value)
+        {
+            printf("%d Found at Position %d\n", value, position);
+            return;
+        }
+
+        temp = temp->next;
+        position++;
+    }
+
+    printf("%d Not Found.\n", value);
+}
+
+// Display
+void display()
+{
+    if (head == NULL)
+    {
+        printf("Linked List is Empty.\n");
+        return;
+    }
+
+    struct Node *temp = head;
+
+    printf("\nLinked List : ");
+
+    while (temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+}
+
+// Time Complexity
+void complexity()
+{
+    printf("\n========== TIME COMPLEXITY ==========\n");
+    printf("Insert (End)      : O(n)\n");
+    printf("Delete            : O(n)\n");
+    printf("Search            : O(n)\n");
+    printf("Display           : O(n)\n");
+    printf("Space Complexity  : O(n)\n");
+}
+
+int main()
+{
+    int choice, value;
+
+    clock_t start, end;
+    double cpu_time;
+
+    while (1)
+    {
+        printf("\n====================================\n");
+        printf(" LINKED LIST IMPLEMENTATION\n");
+        printf("====================================\n");
+
+        printf("1. Insert\n");
+        printf("2. Delete\n");
+        printf("3. Search\n");
+        printf("4. Display\n");
+        printf("5. Show Time Complexity\n");
+        printf("6. Exit\n");
+
+        printf("\nEnter Choice : ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+            insert(value);
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Insertion Successful.\n");
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 2:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+            deleteNode(value);
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 3:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+            search(value);
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 4:
+
+            start = clock();
+            display();
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 5:
+
+            complexity();
+
+            break;
+
+        case 6:
+
+            printf("\nExiting Program...\n");
+            printf("Thank You!\n");
+            return 0;
+
+        default:
+
+            printf("Invalid Choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+
+        BINARY SEARCH TREE
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Node Structure
+struct Node
+{
+    int data;
+    struct Node *left;
+    struct Node *right;
+};
+
+// Create Node
+struct Node *createNode(int value)
+{
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    if (newNode == NULL)
+    {
+        printf("Memory Allocation Failed!\n");
+        return NULL;
+    }
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert
+struct Node *insert(struct Node *root, int value)
+{
+    if (root == NULL)
+        return createNode(value);
+
+    if (value < root->data)
+        root->left = insert(root->left, value);
+
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+
+    else
+        printf("Duplicate values are not allowed.\n");
+
+    return root;
+}
+
+// Search
+int search(struct Node *root, int value)
+{
+    if (root == NULL)
+        return 0;
+
+    if (root->data == value)
+        return 1;
+
+    if (value < root->data)
+        return search(root->left, value);
+
+    return search(root->right, value);
+}
+
+// Find Minimum Node
+struct Node *findMin(struct Node *root)
+{
+    while (root->left != NULL)
+        root = root->left;
+
+    return root;
+}
+
+// Delete
+struct Node *deleteNode(struct Node *root, int value)
+{
+    if (root == NULL)
+    {
+        printf("Value Not Found!\n");
+        return root;
+    }
+
+    if (value < root->data)
+        root->left = deleteNode(root->left, value);
+
+    else if (value > root->data)
+        root->right = deleteNode(root->right, value);
+
+    else
+    {
+        // No Child
+        if (root->left == NULL && root->right == NULL)
+        {
+            free(root);
+            return NULL;
+        }
+
+        // One Child
+        if (root->left == NULL)
+        {
+            struct Node *temp = root->right;
+            free(root);
+            return temp;
+        }
+
+        if (root->right == NULL)
+        {
+            struct Node *temp = root->left;
+            free(root);
+            return temp;
+        }
+
+        // Two Children
+        struct Node *temp = findMin(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
+    }
+
+    return root;
+}
+
+// Inorder Traversal
+void inorder(struct Node *root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+// Display Complexity
+void complexity()
+{
+    printf("\n========== TIME COMPLEXITY ==========\n");
+
+    printf("Average Case\n");
+    printf("--------------------------\n");
+    printf("Insert : O(log n)\n");
+    printf("Delete : O(log n)\n");
+    printf("Search : O(log n)\n");
+
+    printf("\nWorst Case\n");
+    printf("--------------------------\n");
+    printf("Insert : O(n)\n");
+    printf("Delete : O(n)\n");
+    printf("Search : O(n)\n");
+
+    printf("\nSpace Complexity : O(n)\n");
+}
+
+int main()
+{
+    struct Node *root = NULL;
+
+    int choice, value;
+
+    clock_t start, end;
+    double cpu_time;
+
+    while (1)
+    {
+        printf("\n=====================================\n");
+        printf(" BINARY SEARCH TREE IMPLEMENTATION\n");
+        printf("=====================================\n");
+
+        printf("1. Insert\n");
+        printf("2. Delete\n");
+        printf("3. Search\n");
+        printf("4. Display (Inorder)\n");
+        printf("5. Show Time Complexity\n");
+        printf("6. Exit\n");
+
+        printf("\nEnter Choice : ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+            root = insert(root, value);
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Insertion Completed.\n");
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 2:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+            root = deleteNode(root, value);
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Deletion Completed.\n");
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 3:
+
+            printf("Enter Value : ");
+            scanf("%d", &value);
+
+            start = clock();
+
+            if (search(root, value))
+                printf("%d Found in BST.\n", value);
+            else
+                printf("%d Not Found.\n", value);
+
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 4:
+
+            start = clock();
+
+            if (root == NULL)
+                printf("BST is Empty.\n");
+            else
+            {
+                printf("BST (Inorder): ");
+                inorder(root);
+                printf("\n");
+            }
+
+            end = clock();
+
+            cpu_time = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+            printf("Execution Time : %.8f seconds\n", cpu_time);
+
+            break;
+
+        case 5:
+
+            complexity();
+            break;
+
+        case 6:
+
+            printf("\nExiting Program...\n");
+            printf("Thank You!\n");
+            return 0;
+
+        default:
+
+            printf("Invalid Choice!\n");
+        }
+    }
+
+    return 0;
+}
