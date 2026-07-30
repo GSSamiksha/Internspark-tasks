@@ -1,0 +1,89 @@
+
+FILEHANDLING PROGRAMMING IN C
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define MAX_COMMAND 200
+
+// Function to write logs
+void logCommand(const char *command, int result)
+{
+    FILE *file = fopen("command_log.txt", "a");
+
+    if (file == NULL)
+    {
+        printf("Error: Cannot open log file.\n");
+        return;
+    }
+
+    time_t now;
+    time(&now);
+
+    fprintf(file,
+            "----------------------------------------\n");
+    fprintf(file,
+            "Time : %s",
+            ctime(&now));
+    fprintf(file,
+            "Command : %s\n",
+            command);
+    fprintf(file,
+            "Status : %s\n",
+            (result == 0) ? "Success" : "Failed");
+
+    fclose(file);
+}
+
+int main()
+{
+    char command[MAX_COMMAND];
+
+    printf("=====================================\n");
+    printf("      SIMPLE WINDOWS MINI SHELL\n");
+    printf("=====================================\n");
+    printf("Type commands exactly as in Command Prompt.\n");
+    printf("Type 'exit' to quit.\n\n");
+
+    while (1)
+    {
+        printf("MiniShell> ");
+
+        if (fgets(command, sizeof(command), stdin) == NULL)
+        {
+            printf("Input Error.\n");
+            continue;
+        }
+
+        command[strcspn(command, "\n")] = '\0';
+
+        if (strlen(command) == 0)
+        {
+            printf("Empty command!\n");
+            continue;
+        }
+
+        if (strcmp(command, "exit") == 0)
+        {
+            printf("Closing Mini Shell...\n");
+            break;
+        }
+
+        int result = system(command);
+
+        if (result == 0)
+            printf("\nCommand executed successfully.\n");
+        else
+            printf("\nCommand execution failed.\n");
+
+        logCommand(command, result);
+
+        printf("\n");
+    }
+
+    printf("All commands were saved in command_log.txt\n");
+
+    return 0;
+}
